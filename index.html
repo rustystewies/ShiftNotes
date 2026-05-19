@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShiftNotes | New Report</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Restaurant shift logbook</p>
+      <h1>ShiftNotes</h1>
+    </div>
+    <nav class="header-actions" aria-label="Primary navigation">
+      <a class="button secondary" href="reports.html">View Reports</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel intro-panel">
+      <div>
+        <h2>New Shift Report</h2>
+        <p>Capture the notes the next manager needs before the next rush starts.</p>
+      </div>
+      <div id="saveConfirmation" class="confirmation" role="status" aria-live="polite" hidden>
+        Success: report saved locally. The form is ready for the next shift.
+      </div>
+    </section>
+
+    <form id="reportForm" class="report-form">
+      <section class="panel form-grid" aria-label="Shift details">
+        <div class="field">
+          <label for="reportDate">Date</label>
+          <input id="reportDate" name="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="shift">Shift</label>
+          <select id="shift" name="shift" required>
+            <option value="">Select shift</option>
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+            <option value="Double">Double</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="leadName">Shift lead</label>
+          <input id="leadName" name="leadName" type="text" autocomplete="name" placeholder="Manager or shift lead" required>
+        </div>
+      </section>
+
+      <section class="notes-grid" aria-label="Shift notes">
+        <div class="field note-card">
+          <label for="eightySixed">86'd items</label>
+          <textarea id="eightySixed" name="eightySixed" rows="5" placeholder="Sold out items, unavailable modifiers, limited quantities"></textarea>
+        </div>
+
+        <div class="field note-card">
+          <label for="menuService">Menu/service notes</label>
+          <textarea id="menuService" name="menuService" rows="5" placeholder="Feature changes, pacing, service callouts, specials"></textarea>
+        </div>
+
+        <div class="field note-card">
+          <label for="maintenance">Maintenance notes</label>
+          <textarea id="maintenance" name="maintenance" rows="5" placeholder="Equipment issues, facilities, vendor follow-up"></textarea>
+        </div>
+
+        <div class="field note-card">
+          <label for="prepProduct">Prep/product shortages or changes</label>
+          <textarea id="prepProduct" name="prepProduct" rows="5" placeholder="Prep list gaps, substitutions, low product, delivery notes"></textarea>
+        </div>
+
+        <div class="field note-card">
+          <label for="guestReminders">Guest-facing reminders</label>
+          <textarea id="guestReminders" name="guestReminders" rows="5" placeholder="Reservations, VIPs, allergies, events, guest recovery"></textarea>
+        </div>
+
+        <div class="field note-card">
+          <label for="handoff">Shift handoff notes</label>
+          <textarea id="handoff" name="handoff" rows="5" placeholder="What the next lead should know first"></textarea>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="button primary" type="submit">Save Report</button>
+        <button class="button secondary" type="reset">Clear Form</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    V0 prototype — reports are stored locally in this browser.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShiftNotes | Reports</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Saved shift reports</p>
+      <h1>ShiftNotes</h1>
+    </div>
+    <nav class="header-actions" aria-label="Primary navigation">
+      <a class="button secondary" href="index.html">New Report</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel reports-toolbar">
+      <div>
+        <h2>Report Log</h2>
+        <p id="reportCount">Loading saved reports...</p>
+      </div>
+      <div class="report-actions" aria-label="Report actions">
+        <button id="printReportsButton" class="button secondary" type="button">Print Report</button>
+        <button id="exportReportsButton" class="button secondary" type="button">Export Reports as JSON</button>
+        <button id="clearReportsButton" class="button danger" type="button">Clear All Reports</button>
+      </div>
+    </section>
+
+    <section id="emptyState" class="panel empty-state" hidden>
+      <h2>No reports yet</h2>
+      <p>Once a manager submits a shift report, it will appear here newest first.</p>
+      <a class="button primary" href="index.html">Create First Report</a>
+    </section>
+
+    <section id="reportsList" class="reports-list" aria-label="Saved reports"></section>
+  </main>
+
+  <footer class="site-footer">
+    V0 prototype — reports are stored locally in this browser.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
